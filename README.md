@@ -43,6 +43,12 @@ The 3D gallery has a music toggle button, but no audio file ships by default (to
 
 If no file exists, the toggle button simply does nothing (no errors).
 
+### 3D assets used
+
+- **`public/hdri/studio.hdr`** — downsized from a Poly Haven "Studio Small 03" HDRI (CC0, free to use commercially, no attribution required).
+- **`public/models/mechanical_spider.glb`** — the mechanical spider model you provided, compressed with Draco (39.6MB → 1.4MB). ⚠️ This file's filename shows it was exported from Sketchfab — **double-check that model's original license page on Sketchfab** before using this site commercially, since Sketchfab models range from CC0 to "personal use only" to paid-license-required. If you don't have confirmed commercial rights to it, swap it out or remove the `<MechanicalSpider />` component in `src/components/3d/GalleryScene.tsx`.
+- The uploaded model had no rigged animation clips, so its movement in the scene is a simple procedural idle sway — not a walk cycle.
+
 ### Adding testimonials
 
 Edit the `testimonials` array in `src/data/content.ts` — replace the placeholder quote, name, and role with your real ones once you get them from clients.

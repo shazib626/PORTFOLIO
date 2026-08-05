@@ -2,7 +2,14 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Html, Float, ContactShadows, Environment } from "@react-three/drei";
+import {
+  OrbitControls,
+  Html,
+  Float,
+  ContactShadows,
+  Environment,
+  useGLTF,
+} from "@react-three/drei";
 import * as THREE from "three";
 import { projects, type Project } from "@/data/content";
 
@@ -109,6 +116,30 @@ function ProjectPanel({
   );
 }
 
+// ── Mechanical spider — decorative idle creature ─────────
+// Note: the source model has no animation clips, so this is a
+// simple procedural idle sway/bob rather than a rigged walk cycle.
+function MechanicalSpider() {
+  const { scene } = useGLTF("/models/mechanical_spider.glb");
+  const ref = useRef<THREE.Group>(null);
+  const cloned = useMemo(() => scene.clone(), [scene]);
+
+  useFrame((state) => {
+    if (ref.current) {
+      const t = state.clock.elapsedTime;
+      ref.current.position.y = -0.9 + Math.sin(t * 1.4) * 0.04;
+      ref.current.rotation.y = Math.sin(t * 0.3) * 0.4 + Math.PI * 0.15;
+    }
+  });
+
+  return (
+    <group ref={ref} position={[-2.6, -0.9, 1.6]} scale={0.16}>
+      <primitive object={cloned} />
+    </group>
+  );
+}
+useGLTF.preload("/models/mechanical_spider.glb");
+
 // ── Ambient particles ────────────────────────────────────
 function Particles() {
   const ref = useRef<THREE.Points>(null);
@@ -173,19 +204,22 @@ export default function GalleryScene({
         <color attach="background" args={["#07070c"]} />
         <fog attach="fog" args={["#07070c", 8, 22]} />
 
-        <ambientLight intensity={0.35} />
+        <Environment files="/hdri/studio.hdr" background={false} environmentIntensity={0.6} />
+
+        <ambientLight intensity={0.25} />
         <directionalLight
           position={[5, 6, 3]}
-          intensity={1.1}
+          intensity={0.9}
           color="#22d3ee"
           castShadow
           shadow-mapSize={[1024, 1024]}
         />
-        <pointLight position={[-4, 2, -4]} intensity={0.8} color="#8b5cf6" />
+        <pointLight position={[-4, 2, -4]} intensity={0.6} color="#8b5cf6" />
 
         <Floor />
         <Pedestal />
         <Particles />
+        <MechanicalSpider />
 
         {projects.map((p, i) => (
           <ProjectPanel
