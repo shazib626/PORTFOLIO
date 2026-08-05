@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import LoadingScreen from "@/components/LoadingScreen";
 import Navbar from "@/components/Navbar";
-import Experience from "@/components/Experience";
+import KeyboardExperience from "@/components/KeyboardExperience";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
@@ -24,7 +24,7 @@ export default function Home() {
         <>
           <Navbar />
           <main>
-            <Experience onExplored={() => profileRef.current?.scrollIntoView({ behavior: "smooth" })} />
+            <KeyboardExperience onExplored={() => profileRef.current?.scrollIntoView({ behavior: "smooth" })} />
             <div ref={profileRef}>
               <About />
             </div>
