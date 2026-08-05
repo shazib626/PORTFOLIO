@@ -33,6 +33,16 @@ Change the text there and the whole site updates. No need to touch component fil
 
 Drop your photo into the `public/` folder as `avatar.png` (already referenced in `content.ts`).
 
+### Adding background music (optional)
+
+The 3D gallery has a music toggle button, but no audio file ships by default (to keep the repo license-clean). To enable it:
+
+1. Get a royalty-free ambient/lofi track (try [Pixabay Music](https://pixabay.com/music/) or [Uppbeat](https://uppbeat.io/)).
+2. Save it as `public/ambient.mp3`.
+3. That's it — the toggle button will start playing it automatically.
+
+If no file exists, the toggle button simply does nothing (no errors).
+
 ### Adding testimonials
 
 Edit the `testimonials` array in `src/data/content.ts` — replace the placeholder quote, name, and role with your real ones once you get them from clients.

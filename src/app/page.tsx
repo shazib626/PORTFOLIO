@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import LoadingScreen from "@/components/LoadingScreen";
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/sections/Hero";
+import Experience from "@/components/Experience";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
@@ -15,6 +15,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   const [loaded, setLoaded] = useState(false);
+  const profileRef = useRef<HTMLDivElement>(null);
 
   return (
     <>
@@ -23,8 +24,10 @@ export default function Home() {
         <>
           <Navbar />
           <main>
-            <Hero />
-            <About />
+            <Experience onExplored={() => profileRef.current?.scrollIntoView({ behavior: "smooth" })} />
+            <div ref={profileRef}>
+              <About />
+            </div>
             <Skills />
             <Projects />
             <Services />
